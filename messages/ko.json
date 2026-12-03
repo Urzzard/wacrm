@@ -437,7 +437,9 @@
         "document": "문서",
         "audio": "오디오"
       },
-      "uploadFailed": "업로드에 실패했습니다."
+      "uploadFailed": "업로드에 실패했습니다.",
+      "unsupportedFile": "이 파일 형식은 보낼 수 없습니다. 이미지(PNG, JPG, WebP), MP4 동영상 또는 문서(PDF, Office, TXT)를 사용하세요.",
+      "dropHere": "파일을 놓아 첨부하세요"
     },
     "bubble": {
       "photo": "사진",

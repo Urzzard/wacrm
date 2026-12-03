@@ -437,7 +437,9 @@
         "document": "documento",
         "audio": "audio"
       },
-      "uploadFailed": "Falló la carga."
+      "uploadFailed": "Falló la carga.",
+      "unsupportedFile": "Ese tipo de archivo no se puede enviar. Usa una imagen (PNG, JPG, WebP), un video MP4 o un documento (PDF, Office, TXT).",
+      "dropHere": "Suelta el archivo para adjuntarlo"
     },
     "bubble": {
       "photo": "Foto",

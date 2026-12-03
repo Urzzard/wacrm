@@ -55,6 +55,14 @@ import {
 import { validateInteractivePayload } from "@/lib/whatsapp/interactive";
 import type { InteractiveMessagePayload, QuickReply } from "@/types";
 import { QuickReplyPicker } from "./quick-reply-picker";
+// [Salesland] Paste (Ctrl+V) and drag-and-drop attachments.
+import {
+  classifyFile,
+  dragHasFiles,
+  firstFile,
+  namePastedFile,
+  shrinkImageToJpeg,
+} from "@/lib/inbox/composer-attach";
 
 /** Media content types an agent can send from the composer. */
 export type ComposerMediaKind = "image" | "video" | "document" | "audio";
@@ -435,6 +443,71 @@ export function MessageComposer({
     [stageUpload],
   );
 
+  // [Salesland] Attach a pasted or dropped file through the same upload
+  // flow as the attach menu. Oversized images (big PNG screenshots) are
+  // re-encoded as JPEG to fit WhatsApp's 5 MB image cap.
+  const [dragOver, setDragOver] = useState(false);
+  const attachFile = useCallback(
+    async (file: File) => {
+      if (inputsDisabled || busy || recording) return;
+      const kind = classifyFile(file, PICKER_ACCEPT);
+      if (!kind) {
+        toast.error(t("unsupportedFile"));
+        return;
+      }
+      let toUpload = file;
+      if (kind === "image" && file.size > MEDIA_MAX_BYTES_BY_KIND.image) {
+        setBusy(true);
+        try {
+          toUpload = (await shrinkImageToJpeg(file, MEDIA_MAX_BYTES_BY_KIND.image)) ?? file;
+        } catch {
+          // Fall through: stageUpload reports the size error.
+        } finally {
+          setBusy(false);
+        }
+      }
+      void stageUpload(kind, toUpload);
+    },
+    [inputsDisabled, busy, recording, stageUpload, t],
+  );
+
+  const handlePaste = useCallback(
+    (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
+      const file = firstFile(e.clipboardData);
+      if (!file) return; // plain text: let the browser paste it
+      e.preventDefault();
+      void attachFile(namePastedFile(file, new Date()));
+    },
+    [attachFile],
+  );
+
+  const handleDragOver = useCallback(
+    (e: React.DragEvent<HTMLDivElement>) => {
+      if (!dragHasFiles(e.dataTransfer)) return;
+      e.preventDefault(); // otherwise the browser opens the file in the tab
+      const canDrop = !(inputsDisabled || busy || recording);
+      e.dataTransfer.dropEffect = canDrop ? "copy" : "none";
+      setDragOver(canDrop);
+    },
+    [inputsDisabled, busy, recording],
+  );
+
+  const handleDragLeave = useCallback((e: React.DragEvent<HTMLDivElement>) => {
+    if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+    setDragOver(false);
+  }, []);
+
+  const handleDrop = useCallback(
+    (e: React.DragEvent<HTMLDivElement>) => {
+      if (!dragHasFiles(e.dataTransfer)) return;
+      e.preventDefault();
+      setDragOver(false);
+      const file = firstFile(e.dataTransfer);
+      if (file) void attachFile(file);
+    },
+    [attachFile],
+  );
+
   // ---- Voice recording (client-side Ogg/Opus, no server transcode) ---
 
   // The encoded Ogg/Opus file from opus-recorder → upload as an audio
@@ -553,7 +626,17 @@ export function MessageComposer({
   // ---- Render --------------------------------------------------------
 
   return (
-    <div className="border-t border-border bg-card p-3">
+    <div
+      className="relative border-t border-border bg-card p-3"
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+    >
+      {dragOver && (
+        <div className="pointer-events-none absolute inset-1 z-10 flex items-center justify-center rounded-xl border-2 border-dashed border-primary bg-card/90 text-sm font-medium text-primary">
+          {t("dropHere")}
+        </div>
+      )}
       {replyTo && (
         <div className="mb-2">
           <ReplyQuote
@@ -753,6 +836,7 @@ export function MessageComposer({
             value={text}
             onChange={handleChange}
             onKeyDown={handleKeyDown}
+            onPaste={handlePaste}
             placeholder={
               readOnly
                 ? t("readOnlyPlaceholder")
