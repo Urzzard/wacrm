@@ -2329,6 +2329,13 @@
     "emptyDesc": "You'll see an alert here when someone assigns you a conversation.",
     "unread": "Unread"
   },
+  "AssignmentAlerts": {
+    "flashTitle": "🔔 ({count}) New assignment",
+    "toastTitle": "New conversation assigned",
+    "fallbackBody": "A conversation was assigned to you.",
+    "more": "(+{count} more)",
+    "open": "Open conversation"
+  },
   "Agents": {
     "title": "AI Agents",
     "description": "Your bring-your-own-key AI agent — set it up, then test it in the playground before it replies to customers in the inbox.",

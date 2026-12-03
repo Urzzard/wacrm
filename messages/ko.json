@@ -2329,6 +2329,13 @@
     "emptyDesc": "누군가 대화를 배정하면 여기에 알림이 표시됩니다.",
     "unread": "읽지 않음"
   },
+  "AssignmentAlerts": {
+    "flashTitle": "🔔 ({count}) 새 배정",
+    "toastTitle": "새 대화가 배정되었습니다",
+    "fallbackBody": "대화가 배정되었습니다.",
+    "more": "(+{count}개 더)",
+    "open": "대화 열기"
+  },
   "Agents": {
     "title": "AI 에이전트",
     "description": "직접 키를 가져오는 AI 에이전트입니다 — 설정을 마친 뒤, 받은 편지함에서 고객에게 답하기 전에 플레이그라운드에서 테스트해 보세요.",

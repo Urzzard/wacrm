@@ -2329,6 +2329,13 @@
     "emptyDesc": "Você verá um alerta aqui quando alguém atribuir uma conversa a você.",
     "unread": "Não lidas"
   },
+  "AssignmentAlerts": {
+    "flashTitle": "🔔 ({count}) Nova atribuição",
+    "toastTitle": "Nova conversa atribuída",
+    "fallbackBody": "Uma conversa foi atribuída a você.",
+    "more": "(+{count} mais)",
+    "open": "Abrir conversa"
+  },
   "Agents": {
     "title": "Agentes de IA",
     "description": "Seu agente de IA com chave própria — configure-o e teste no playground antes que ele responda aos clientes na caixa de entrada.",

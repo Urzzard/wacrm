@@ -2329,6 +2329,13 @@
     "emptyDesc": "Verás una alerta aquí cuando alguien te asigne una conversación.",
     "unread": "Sin leer"
   },
+  "AssignmentAlerts": {
+    "flashTitle": "🔔 ({count}) Nueva asignación",
+    "toastTitle": "Nueva conversación asignada",
+    "fallbackBody": "Te asignaron una conversación.",
+    "more": "(+{count} más)",
+    "open": "Abrir conversación"
+  },
   "Agents": {
     "title": "Agentes de IA",
     "description": "Tu agente de IA con clave propia: configúralo y pruébalo en el playground antes de que responda a los clientes en la bandeja de entrada.",
