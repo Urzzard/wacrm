@@ -44,6 +44,8 @@ import {
 import { resolveContactSendTarget } from '@/lib/whatsapp/wa-identity';
 import { applyPendingMessageStatuses } from '@/lib/whatsapp/message-status-sync';
 import type { MessageTemplate } from '@/types';
+// [Salesland] Upload our own Storage media to Meta (Supabase is LAN-only).
+import { resolveOwnMediaId } from '@/lib/whatsapp/meta-media-upload';
 import {
   resolveTemplateRow,
   templateBodyParams,
@@ -344,6 +346,27 @@ export async function sendMessageToConversation(
     sendLanguage = resolved.language;
   }
 
+  // [Salesland] Meta can't download from our LAN-only Storage, so media
+  // from it is uploaded once (reused across phone-variant retries) and
+  // sent by id. Other URLs still go by link.
+  let ownMediaId: Promise<string | null> | null = null;
+  const getOwnMediaId = () =>
+    (ownMediaId ??= resolveOwnMediaId({
+      mediaUrl: mediaUrl!,
+      phoneNumberId: config.phone_number_id,
+      accessToken,
+      supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+      download: async ({ bucket, path }) => {
+        const { data, error } = await supabaseAdmin()
+          .storage.from(bucket)
+          .download(path);
+        if (error || !data) {
+          throw new Error(`Could not read ${path} from Storage: ${error?.message ?? 'empty'}`);
+        }
+        return data;
+      },
+    }));
+
   const attempt = async (phone: string): Promise<string> => {
     if (messageType === 'template') {
       const result = await sendTemplateMessage({
@@ -366,6 +389,7 @@ export async function sendMessageToConversation(
         to: phone,
         kind: messageType as MediaKind,
         link: mediaUrl!,
+        mediaId: (await getOwnMediaId()) ?? undefined, // [Salesland]
         caption: contentText || undefined,
         filename: filename || undefined,
         contextMessageId,
