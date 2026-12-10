@@ -531,6 +531,36 @@
       "resumed": "AI resumed.",
       "updateError": "Couldn’t update the AI assistant.",
       "networkError": "Couldn’t reach the server."
+    },
+    "glpi": {
+      "title": "GLPI ticket",
+      "ticket": "Ticket #{id}",
+      "fase": {
+        "cola": "Queued",
+        "atencion": "In progress",
+        "ausencia": "Waiting for user",
+        "finalizada": "Finished"
+      },
+      "usuario": "User",
+      "area": "Area",
+      "centroCosto": "Cost center",
+      "tipo": "Type",
+      "detalle": "Detail",
+      "descripcion": "Description",
+      "verMas": "Show more",
+      "verMenos": "Show less",
+      "enCola": "Queued",
+      "enAtencion": "In progress",
+      "avisoEn": "User reminder in",
+      "cierreEn": "Closes in",
+      "ausenciaNota": "The user isn't replying. If they reply, this is cancelled.",
+      "finalizada": "Finished",
+      "motivo": {
+        "crm_closed": "closed in the CRM",
+        "sin_respuesta": "no agent reply",
+        "usuario_ausente": "user away",
+        "manual": "manual"
+      }
     }
   },
   "Contacts": {

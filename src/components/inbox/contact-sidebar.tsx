@@ -21,12 +21,14 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { format } from "date-fns";
 import { useTranslations } from "next-intl";
 import { contactHandle } from "@/lib/whatsapp/wa-identity";
+import { GlpiAtencionSection } from "@/components/inbox/glpi-atencion-section"; // [Salesland]
 
 interface ContactSidebarProps {
   contact: Contact | null;
+  conversationId?: string | null; // [Salesland] panel "Atención GLPI"
 }
 
-export function ContactSidebar({ contact }: ContactSidebarProps) {
+export function ContactSidebar({ contact, conversationId }: ContactSidebarProps) {
   const tSidebar = useTranslations("Inbox.sidebar");
   const tThread = useTranslations("Inbox.messageThread");
 
@@ -302,6 +304,11 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
               </div>
             </div>
           </div>
+
+          {/* [Salesland] Atención GLPI — al final, sin tocar lo de arriba */}
+          {conversationId && (
+            <GlpiAtencionSection key={conversationId} conversationId={conversationId} />
+          )}
         </div>
       </ScrollArea>
     </div>

@@ -531,6 +531,36 @@
       "resumed": "IA reanudada.",
       "updateError": "No se pudo actualizar el asistente de IA.",
       "networkError": "No se pudo conectar con el servidor."
+    },
+    "glpi": {
+      "title": "Atención GLPI",
+      "ticket": "Ticket #{id}",
+      "fase": {
+        "cola": "En cola",
+        "atencion": "En atención",
+        "ausencia": "Esperando al usuario",
+        "finalizada": "Finalizada"
+      },
+      "usuario": "Usuario",
+      "area": "Área",
+      "centroCosto": "Centro de costo",
+      "tipo": "Tipo",
+      "detalle": "Detalle",
+      "descripcion": "Descripción",
+      "verMas": "Ver más",
+      "verMenos": "Ver menos",
+      "enCola": "En cola",
+      "enAtencion": "En atención",
+      "avisoEn": "Aviso al usuario en",
+      "cierreEn": "Se cierra en",
+      "ausenciaNota": "El usuario no responde. Si contesta, se cancela.",
+      "finalizada": "Atención finalizada",
+      "motivo": {
+        "crm_closed": "cerrada en el CRM",
+        "sin_respuesta": "sin respuesta del técnico",
+        "usuario_ausente": "usuario ausente",
+        "manual": "manual"
+      }
     }
   },
   "Contacts": {

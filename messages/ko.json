@@ -531,6 +531,36 @@
       "resumed": "AI가 재개되었습니다.",
       "updateError": "AI 어시스턴트를 업데이트하지 못했습니다.",
       "networkError": "서버에 연결할 수 없습니다."
+    },
+    "glpi": {
+      "title": "GLPI 티켓",
+      "ticket": "티켓 #{id}",
+      "fase": {
+        "cola": "대기 중",
+        "atencion": "처리 중",
+        "ausencia": "사용자 응답 대기",
+        "finalizada": "종료"
+      },
+      "usuario": "사용자",
+      "area": "부서",
+      "centroCosto": "비용 센터",
+      "tipo": "유형",
+      "detalle": "상세",
+      "descripcion": "설명",
+      "verMas": "더 보기",
+      "verMenos": "접기",
+      "enCola": "대기",
+      "enAtencion": "처리",
+      "avisoEn": "사용자 알림까지",
+      "cierreEn": "종료까지",
+      "ausenciaNota": "사용자가 응답하지 않습니다. 응답하면 취소됩니다.",
+      "finalizada": "처리 종료",
+      "motivo": {
+        "crm_closed": "CRM에서 종료",
+        "sin_respuesta": "상담원 무응답",
+        "usuario_ausente": "사용자 부재",
+        "manual": "수동"
+      }
     }
   },
   "Contacts": {
